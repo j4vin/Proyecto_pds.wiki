@@ -41,6 +41,6 @@ Transformar una idea en un proyecto requiere financiamiento, visibilidad y confi
 ## Recursos
 
 - [Repositorio](https://github.com/j4vin/Proyecto_pds)
-- [[Proyecto - Arquitectura y Diseño]]
-- [[Proyecto - Estrategia de Pruebas]]
-- [[Proyecto - Evidencias]]
+- [[Proyecto ‐ Arquitectura y Diseño]]
+- [[Proyecto ‐ Estrategia de Pruebas]]
+- [[Proyecto ‐ Evidencias]]
