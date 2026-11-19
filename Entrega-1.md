@@ -40,15 +40,15 @@ El CRUD principal queda cubierto por crear, listar, buscar, ver detalle, editar 
 - Ejecutar pruebas automatizadas con bun test.
 - Compilar con bun run build.
 - Las validaciones cubren lógica compartida, API y reglas de negocio.
-- La estrategia acumulativa se describe en [[Proyecto - Estrategia de Pruebas]].
+- La estrategia acumulativa se describe en [[Proyecto ‐ Estrategia de Pruebas]].
 
 ## Evidencia
 
 - [Video de la aplicación](https://youtu.be/O6EkOwl1mQY).
 - [Repositorio](https://github.com/j4vin/Proyecto_pds).
 - [Historias de usuario y criterios](https://github.com/j4vin/Proyecto_pds/tree/develop).
-- [[Proyecto - Evidencias]].
+- [[Proyecto ‐ Evidencias]].
 
 ## Supuestos y dependencias
 
-La aplicación necesita Bun y utiliza Vue, Vite y SQLite. Los supuestos generales y factores externos se mantienen en [[Proyecto - Supuestos y Dependencias]].
+La aplicación necesita Bun y utiliza Vue, Vite y SQLite. Los supuestos generales y factores externos se mantienen en [[Proyecto ‐ Supuestos y Dependencias]].
