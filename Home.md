@@ -5,7 +5,7 @@ CrowdStarter es una plataforma web de crowdfunding que conecta a personas y orga
 ## Cómo comenzar
 
 - [Repositorio y guía de instalación](https://github.com/j4vin/Proyecto_pds)
-- [[Proyecto - Estrategia de Pruebas]]
+- [[Proyecto ‐ Estrategia de Pruebas]]
 - [Jenkins](https://crowdstarter-jenkins.duckdns.org/) — requiere autenticación
 
 ## Entregas
@@ -16,12 +16,12 @@ CrowdStarter es una plataforma web de crowdfunding que conecta a personas y orga
 
 ## Documentación del proyecto
 
-- [[Proyecto - Resumen]]
-- [[Proyecto - Tecnologías y Stack]]
-- [[Proyecto - Arquitectura y Diseño]]
-- [[Proyecto - Estrategia de Pruebas]]
-- [[Proyecto - Supuestos y Dependencias]]
-- [[Proyecto - Evidencias]]
+- [[Proyecto ‐ Resumen]]
+- [[Proyecto ‐ Tecnologías y Stack]]
+- [[Proyecto ‐ Arquitectura y Diseño]]
+- [[Proyecto ‐ Estrategia de Pruebas]]
+- [[Proyecto ‐ Supuestos y Dependencias]]
+- [[Proyecto ‐ Evidencias]]
 
 ## Equipo
 
