@@ -80,7 +80,38 @@ El proyecto contiene **24 pruebas E2E**, distribuidas en cinco especificaciones.
 - Eliminación y anonimización de cuenta.
 - Persistencia y privacidad de favoritas.
 
+
+### Justificación de la selección
+
+La selección se realizó con un enfoque basado en **riesgo, valor de negocio y recorrido completo del usuario**. No se buscó probar cada pantalla como una unidad aislada, sino elegir flujos que atraviesan interfaz, API, reglas de negocio y persistencia.
+
+- **HU00 — Autenticación:** es la puerta de entrada a todas las funciones privadas. Un fallo aquí bloquea el resto de la aplicación o permite accesos indebidos.
+- **HU01 — Crear campaña:** representa el inicio del flujo principal de CrowdStarter y valida datos, fechas, metas, archivos y cancelación sin efectos secundarios.
+- **HU05 — Editar campaña:** concentra riesgos de autorización, propiedad, estados de campaña, persistencia e imágenes. También comprueba que otro usuario no pueda modificar información ajena.
+- **HU09 — Gestionar perfil:** manipula datos personales, contraseña y una acción destructiva. Sus pruebas comprueban restricciones y conservación de la integridad de los aportes.
+- **HU10 — Favoritas:** verifica persistencia entre sesiones, aislamiento entre cuentas, privacidad ante cambios de estado y recuperación frente a errores.
+
+En conjunto, los 24 casos equilibran caminos exitosos, validaciones, permisos, transiciones de estado, persistencia, privacidad y recuperación ante fallos. Así se priorizan las fallas con mayor impacto para una persona usuaria y para la consistencia de los datos.
+
 [Código de las pruebas E2E](https://github.com/j4vin/Proyecto_pds/tree/develop/cypress/e2e).
+
+
+### Criterios técnicos aplicados — Anexo A
+
+- Las pruebas se escribieron como **flujos de usuario**, no como pruebas unitarias de componentes internos.
+- API, frontend y SQLite se ejecutan localmente en el agente; los E2E no dependen de una API externa inestable.
+- Se utiliza una imagen real desde fixtures para probar cargas multipart sin alterar artificialmente el cuerpo de la solicitud.
+- Las sesiones reutilizables reducen autenticaciones repetidas y mantienen aislados los escenarios.
+- Cypress genera capturas cuando falla, videos de ejecución y reportes JUnit.
+- Jenkins archiva las evidencias aunque una prueba falle.
+- Se utilizan interacciones visibles para el usuario; ampliar data-testid permanece documentado como mejora futura.
+
+### Archivos relacionados
+
+- [Configuración de Cypress](https://github.com/j4vin/Proyecto_pds/blob/develop/cypress.config.js).
+- [Inicio aislado del entorno E2E](https://github.com/j4vin/Proyecto_pds/blob/develop/scripts/ci-e2e.sh).
+- [Notificación a Slack](https://github.com/j4vin/Proyecto_pds/blob/develop/scripts/notify-slack.mjs).
+- [Pipeline Jenkins](https://github.com/j4vin/Proyecto_pds/blob/develop/Jenkinsfile).
 
 ## 4. Cómo ejecutar local
 
@@ -155,6 +186,17 @@ Los logs de la ejecución muestran “Started by GitHub push”, el resumen de C
 - [PR #4](https://github.com/j4vin/Proyecto_pds/pull/4): cinco pruebas de autenticación.
 - [PR #5](https://github.com/j4vin/Proyecto_pds/pull/5): cinco pruebas de creación de campañas.
 
+
+### Metodología y trazabilidad GitFlow
+
+El trabajo se dividió en ramas feature y se integró mediante pull requests hacia develop:
+
+1. feature/entrega-3-e2e → PR #3: infraestructura E2E, BASE_URL, aislamiento y Slack.
+2. feature/e2e-autenticacion → PR #4: cinco escenarios HU00.
+3. feature/e2e-crear-campana → PR #5: cinco escenarios HU01.
+
+Cada merge a develop generó una nueva validación de Jenkins. Esto permite relacionar requisito, cambio de código, revisión y ejecución automática sin realizar cambios directos sobre main.
+
 ### Evidencia ante fallos
 
 Cypress guarda capturas en cypress/screenshots/ y videos en cypress/videos/. Jenkins archiva ambas rutas incluso cuando el resultado no es exitoso, junto con los XML y logs disponibles.
@@ -176,6 +218,20 @@ Cypress guarda capturas en cypress/screenshots/ y videos en cypress/videos/. Jen
 - Ejecutar los flujos en más de un navegador.
 - Otorgar al token de GitHub permiso para publicar estados en el fork.
 - Incorporar capturas versionadas de Jenkins #18 y Slack si el equipo desea evidencia accesible sin autenticación.
+
+
+## Cobertura del documento completo
+
+Esta página funciona como el documento completo solicitado por la Entrega 3 y cubre los mismos contenidos exigidos para la cápsula:
+
+| Contenido exigido | Sección de la Wiki |
+|---|---|
+| Alcance de la solución | Objetivo, set E2E y escenarios críticos |
+| Herramienta utilizada y cómo funciona | Herramienta E2E elegida |
+| Paso a paso del trabajo | Metodología GitFlow, ejecución local y PR |
+| Integración y ejecución automática | Integración con CI/CD |
+| Evidencia | Jenkins #18, reportes, videos y Slack |
+| Problemas y soluciones | Tabla de problemas encontrados |
 
 ## Definition of Done
 
